@@ -10,7 +10,7 @@
   <header class="top">
     <a class="brand" href="index.html"><span class="brand-mark">J</span><span>聚梦 API 商务培训<small>第 3 段 · 询价与测试</small></span></a>
     <nav class="nav" aria-label="主导航">
-      <a href="index.html">学习首页</a><a href="video.html">视频课程</a><a href="course.html">培训课件</a>
+      <a href="index.html">学习首页</a><a href="video.html">视频课程</a><a href="course.html">课件与计费</a>
       <a href="sheets.html" aria-current="page">询价与测试</a><a href="platform.html">平台对接</a>
           <a href="exam.html">结业自测</a>
     </nav>
@@ -31,7 +31,7 @@
     </section>
 
     <section class="communication" aria-labelledby="communication-title">
-      <div class="section-heading"><div><p class="eyebrow">沟通话术</p><h2 id="communication-title">上游问具体，下游讲已验证</h2></div><p>先按清单问，再把回答和证据记入询价表。</p></div>
+      <div class="section-heading"><div><p class="eyebrow">沟通话术</p><h2 id="communication-title">上游问具体，下游讲已验证</h2></div><p>先按清单问，再把回答和证据记入询价表。<a href="#talk-library">查看场景话术 ↓</a></p></div>
       <div class="communication-grid">
         <article class="communication-card upstream">
           <p class="comm-label">向上游供应商询价</p><h3>重点问来源、能力、额度和价格</h3>
@@ -120,8 +120,192 @@ Key：你的测试 Key
         </tbody>
       </table>
     </section>
+
+    <section class="talk-library" id="talk-library" aria-labelledby="talk-library-title">
+      <div class="section-heading"><div><p class="eyebrow">下半部分 · 高频场景</p><h2 id="talk-library-title">客户怎么问，就这样回复；再这样问上游</h2></div><p>点开场景查看双向话术，可直接复制后替换方括号内容。下列是按官方故障类型整理的常见问法模板，不是逐字引用的聊天记录；每项附核验入口，具体原因以日志和上游实测为准。</p></div>
+
+      <details class="talk-case">
+        <summary><span class="case-tag">模型版本</span><span>客户问：“有 Kimi 3.1 吗？”</span></summary>
+        <div class="talk-pair">
+          <article class="talk-box customer"><h3>回复下游</h3><p class="script-phrase">我们先核对当前可用的模型 ID、版本和调用入口。不同平台的命名可能不一样，确认后把准确 ID 和测试结果发您。</p><button class="copy-script" type="button">复制回复</button></article>
+          <article class="talk-box supplier"><h3>转问上游</h3><p class="script-phrase">请确认是否提供 Kimi 3.1。请给出控制台中的完整模型 ID、模型版本 / 来源、API 端点和协议，并说明该型号是否有版本别名或下线计划。请提供可用测试 Key / 额度及官方能力说明；如暂未接入，请明确告知。</p><button class="copy-script" type="button">复制询问</button></article>
+        </div>
+      </details>
+
+      <details class="talk-case">
+        <summary><span class="case-tag">速度指标</span><span>客户问：“TTFT 指标是多少？能压测吗？”</span></summary>
+        <div class="talk-pair">
+          <article class="talk-box customer"><h3>回复下游</h3><p class="script-phrase">TTFT 是从请求发出到收到第一个输出 Token 的时间，主要看首字等待。我们会按明确的模型、提示词长度、输出长度和并发条件测试，并报告测试条件、样本数、P50 / P95、错误率和时间；结果只代表该组条件，不直接等于您生产环境的表现。</p><button class="copy-script" type="button">复制回复</button></article>
+          <article class="talk-box supplier"><h3>转问上游</h3><p class="script-phrase">客户需要评估 TTFT 和稳定性，请提供可用于测试的模型 ID、端点、额度和并发范围。请确认建议的测试条件，并报告测试日期、区域、并发数、输入 / 输出长度、预热方式、样本数、TTFT P50 / P95、输出速度、成功率 / 错误率及限流规则。若暂不能压测，请说明可提供的数据和边界。</p><button class="copy-script" type="button">复制询问</button></article>
+        </div>
+      </details>
+
+      <details class="talk-case" id="six-metrics-script">
+        <summary><span class="case-tag">六项指标</span><span>客户问：“TTFT、TPOT、TPS、QPS、RPM、TPM 分别多少？”</span></summary>
+        <p class="metric-guidance"><strong>建议：</strong>先统一发一条清单，一次性收集六项；要求上游逐项填值、单位、口径和测试条件。缺数据的项标“未测 / 暂无”，再根据客户关注点单独追问。不要只问“并发多少”，也不要把六个指标压成一个“速度”数字。</p>
+        <div class="talk-pair">
+          <article class="talk-box customer"><h3>回复下游</h3><p class="script-phrase">可以一起核对，我会按项给您：首字延迟 TTFT、后续字间隔 TPOT、输出 TPS、系统处理能力 QPS，以及每分钟请求 RPM / Token TPM 配额。实测值会附模型和接口、测试时间、区域、输入 / 输出规模、并发、样本数和 P50 / P95；没有实测的项目会标“未测”，不拿额度上限代替性能数据。</p><button class="copy-script" type="button">复制回复</button></article>
+          <article class="talk-box supplier"><h3>统一发给上游（推荐）</h3><p class="script-phrase">您好，客户在评估【模型 ID / 版本 + API 端点】，请一次性按以下项目逐项回复，并区分“官方规格 / 贵方实测 / 暂无数据”：①TTFT、TPOT 的定义、单位和 P50 / P95；②TPS 是单请求 / 单用户速度还是系统总吞吐，统计范围和条件是什么；③QPS 的统计口径、测试并发、成功率及 P50 / P95；④RPM、TPM 的具体限额、按模型 / Key / 项目还是账户共享，以及触顶后的返回 / 恢复规则。请注明测试日期、区域、输入与输出 Token 长度、流式设置、并发梯度、样本数和错误率；未测的项目请明确写“未测”，不要用“不限并发”代替具体数字。</p><button class="copy-script" type="button">复制询问</button></article>
+        </div>
+        <div class="metric-followups" aria-label="按客户关注点拆分追问">
+          <p class="metric-followups-title">客户只问一类时，再按关注点拆开追问</p>
+          <article class="metric-followup"><h3>“首字 / 输出慢”</h3><p class="script-phrase">请针对【模型 / 端点】按【输入长度、输出长度、流式设置和并发】测试 TTFT、TPOT，给出 P50 / P95、样本数和区域。请说明首字计时起止点，以及 TPOT 是否只统计首字后的生成阶段。</p><button class="copy-script" type="button">复制追问</button></article>
+          <article class="metric-followup"><h3>“多人同时用会不会慢”</h3><p class="script-phrase">请在【并发梯度】下分别报告单请求 / 单用户 TPS 和系统总吞吐、QPS，并附 TTFT / TPOT、成功率、错误率及输入输出长度。请说明 QPS 是接收请求还是成功完成请求的数量。</p><button class="copy-script" type="button">复制追问</button></article>
+          <article class="metric-followup"><h3>“能给多少额度 / 为什么 429”</h3><p class="script-phrase">请确认 RPM、TPM 的具体值、统计窗口及额度作用范围（模型、Key、项目或账户）；是否共享、触顶后如何恢复，响应是否提供 Retry-After？请结合这次【时间 + 脱敏错误码 / request ID】说明触发的是哪一项限额。</p><button class="copy-script" type="button">复制追问</button></article>
+        </div>
+      </details>
+
+      <details class="talk-case">
+        <summary><span class="case-tag">缓存</span><span>客户问：“支持 1 小时缓存吗？”</span></summary>
+        <div class="talk-pair">
+          <article class="talk-box customer"><h3>回复下游</h3><p class="script-phrase">我们正在确认这个模型的缓存类型和有效期。缓存能力、命中条件与计费因模型和接口而异，核实后会给您明确答复；目前先不承诺 1 小时有效。</p><button class="copy-script" type="button">复制回复</button></article>
+          <article class="talk-box supplier"><h3>转问上游</h3><p class="script-phrase">请确认该模型 / 接口是否支持提示词缓存，缓存 TTL 是否可达 1 小时、由谁控制、最低缓存长度和命中条件是什么；缓存写入与读取如何计费，响应中能否返回命中 Token 用量？请分别说明不同协议和版本的差异，并提供文档或实测示例。</p><button class="copy-script" type="button">复制询问</button></article>
+        </div>
+      </details>
+
+      <details class="talk-case">
+        <summary><span class="case-tag">能力承诺</span><span>上游说：“现在全面对标官方。”</span></summary>
+        <div class="talk-pair">
+          <article class="talk-box customer"><h3>回复下游</h3><p class="script-phrase">我们会按您实际使用的接口和功能逐项核实，不以“全面对标”作为单项功能保证。确认通过的能力会列明测试版本、接口和日期；未验证的项目会标注待确认。</p><button class="copy-script" type="button">复制回复</button></article>
+          <article class="talk-box supplier"><h3>转问上游</h3><p class="script-phrase">“全面对标官方”具体覆盖哪些模型版本、协议、参数和能力？请逐项列出 Chat / Responses / Messages 等端点，以及流式、工具调用、JSON Schema、思考、图片 / 视频 / 文档、缓存等功能的完整 / 部分 / 不支持情况。哪些功能经过贵方实测？请给测试日期、请求示例、限制和差异清单。</p><button class="copy-script" type="button">复制询问</button></article>
+        </div>
+      </details>
+
+      <details class="talk-case">
+        <summary><span class="case-tag">压测报告</span><span>客户希望我们代压测，并提供报告</span></summary>
+        <div class="talk-pair">
+          <article class="talk-box customer"><h3>回复下游</h3><p class="script-phrase">可以先提供上游或平台在明确条件下的测试结果，并标注环境和限制。若要代表贵方业务场景评估，还需要确认调用区域、并发曲线、提示词和输出规模；未按贵方环境测试前，我们不会把基准结果说成生产承诺。</p><button class="copy-script" type="button">复制回复</button></article>
+          <article class="talk-box supplier"><h3>转问上游</h3><p class="script-phrase">请提供可对外引用的压测报告或安排测试。报告需包含模型 ID / 版本、端点 / 区域、日期、测试工具与方法、并发梯度、输入输出长度、总请求数、TTFT 与总耗时分布、成功率 / 错误码、RPM / TPM 限额及测试限制。请注明数据是否由贵方实测，能否分享给客户。</p><button class="copy-script" type="button">复制询问</button></article>
+        </div>
+      </details>
+
+      <details class="talk-case">
+        <summary><span class="case-tag">测试安排</span><span>客户说：“我晚点发样例，测一个给你们。”</span></summary>
+        <div class="talk-pair">
+          <article class="talk-box customer"><h3>回复下游</h3><p class="script-phrase">好的。请同时发模型 / 功能需求、使用协议、输入样例、期望输出和验收标准；如有图片或文件，请先确认可以用于测试并去掉敏感信息。收到后我们按同一条件测试，把结果和限制一起回给您。</p><button class="copy-script" type="button">复制回复</button></article>
+          <article class="talk-box supplier"><h3>转问上游</h3><p class="script-phrase">我们会收到客户的【场景 / 脱敏样例】，需要验证【协议与功能】。请确认模型 ID、必需参数、测试额度、限流规则及是否会产生额外费用；请提供对应官方规格和已知限制。测试后我们会回传脱敏的请求 / 响应摘要，请确认是否有数据留存要求。</p><button class="copy-script" type="button">复制询问</button></article>
+        </div>
+      </details>
+
+      <details class="talk-case">
+        <summary><span class="case-tag">协议兼容</span><span>客户说：“兼容 OpenAI，就能直接替换吧？”</span></summary>
+        <div class="talk-pair">
+          <article class="talk-box customer"><h3>回复下游</h3><p class="script-phrase">不一定。兼容可能只覆盖部分端点或参数。请告诉我们您当前使用的具体接口和功能，我们会用对应请求样例验证，再确认需要改哪些配置。</p><button class="copy-script" type="button">复制回复</button></article>
+          <article class="talk-box supplier"><h3>转问上游</h3><p class="script-phrase">客户当前使用【Chat Completions / Responses / 其他端点】，涉及【流式 / 工具调用 / JSON Schema / 多模态】。请确认该模型是否支持同一端点、请求参数和响应结构；如有差异，请给迁移说明。我们会按该请求样例实测，请提供测试入口和额度。</p><button class="copy-script" type="button">复制询问</button></article>
+        </div>
+      </details>
+
+      <details class="talk-case">
+        <summary><span class="case-tag">Key / 权限</span><span>客户说：“Key 配好了，还是报 401 / 403。”</span></summary>
+        <div class="talk-pair">
+          <article class="talk-box customer"><h3>回复下游</h3><p class="script-phrase">收到。401 / 403 需要结合返回的错误正文判断是凭证、项目权限、IP 限制还是接口权限。麻烦提供请求时间、HTTP 状态码、错误码 / 错误正文、调用端点和脱敏后的请求头；请务必遮住完整 API Key。我们会按原调用方式复现核查。</p><button class="copy-script" type="button">复制回复</button></article>
+          <article class="talk-box supplier"><h3>转问上游</h3><p class="script-phrase">客户请求在【时间 + 时区】调用【模型 ID / 端点】，返回【401 / 403】及错误正文【脱敏粘贴】。请确认该 Key 是否有效、所属项目是否开通该模型、是否有 IP / 区域 / 权限限制，以及认证 Header 和端点格式是否符合要求。请按相同请求复现并提供 request ID / 处理建议；我们不会发送完整 Key。</p><button class="copy-script" type="button">复制询问</button></article>
+        </div>
+        <p class="case-source">依据：<a href="https://platform.openai.com/docs/guides/error-codes" target="_blank" rel="noreferrer">OpenAI API 错误码说明</a>（401 凭证、403 权限等需按具体错误排查）；<a href="https://ai.google.dev/gemini-api/docs/troubleshooting" target="_blank" rel="noreferrer">Gemini API 排错指南</a>。</p>
+      </details>
+
+      <details class="talk-case">
+        <summary><span class="case-tag">模型 ID / 端点</span><span>客户说：“明明有这个模型，为什么返回 404？”</span></summary>
+        <div class="talk-pair">
+          <article class="talk-box customer"><h3>回复下游</h3><p class="script-phrase">我先核对您实际请求的模型 ID、API 路径和服务商支持范围。不同接入方的模型别名与端点可能不同，404 本身还不能判断是模型未开通还是路径不匹配。请发脱敏请求地址、模型字段和完整错误正文，我们按同一请求确认。</p><button class="copy-script" type="button">复制回复</button></article>
+          <article class="talk-box supplier"><h3>转问上游</h3><p class="script-phrase">客户请求【端点 / API 版本】，模型字段为【完整 ID】，返回 404【错误正文】。请确认该模型 ID 是否在此项目 / Key 下开放、正确端点和路径是什么、模型是否有别名或已下线；请提供一条当前可成功调用的脱敏示例及文档链接。</p><button class="copy-script" type="button">复制询问</button></article>
+        </div>
+        <p class="case-source">依据：<a href="https://docs.anthropic.com/en/api/errors" target="_blank" rel="noreferrer">Claude API 错误说明</a>列有 404 Not Found；具体模型和路径以对应服务商文档为准。</p>
+      </details>
+
+      <details class="talk-case">
+        <summary><span class="case-tag">429 / 额度</span><span>客户说：“没怎么调用，怎么就限流 / 没额度了？”</span></summary>
+        <div class="talk-pair">
+          <article class="talk-box customer"><h3>回复下游</h3><p class="script-phrase">429 可能对应请求速率、Token 速率、账户余额或消费上限，不能只凭状态码断定。请提供错误正文、发生时间、使用的模型和项目 / 账户用量截图（隐藏敏感信息）；我们会区分限流和余额 / 账单限制，再确认恢复方式。若响应包含 Retry-After，请先按该时间等待，避免连续重试。</p><button class="copy-script" type="button">复制回复</button></article>
+          <article class="talk-box supplier"><h3>转问上游</h3><p class="script-phrase">请根据【错误码 + 完整脱敏错误正文 + request ID】确认本次 429 的具体原因：RPM / TPM / 并发限制、项目 / 组织消费限额、预付余额或其他限制？请提供对应限额、用量查看位置、Retry-After（如有）及恢复条件。也请确认重试是否计费，推荐的退避策略是什么。</p><button class="copy-script" type="button">复制询问</button></article>
+        </div>
+        <p class="case-source">依据：<a href="https://platform.openai.com/docs/guides/error-codes" target="_blank" rel="noreferrer">OpenAI API 错误码说明</a>区分速率限制与余额 / 消费上限；<a href="https://ai.google.dev/gemini-api/docs/troubleshooting" target="_blank" rel="noreferrer">Gemini 排错指南</a>建议对可重试错误采用指数退避。</p>
+      </details>
+
+      <details class="talk-case">
+        <summary><span class="case-tag">5xx / 超时</span><span>客户说：“模型一会能用，一会 503 / 504，能保证稳定吗？”</span></summary>
+        <div class="talk-pair">
+          <article class="talk-box customer"><h3>回复下游</h3><p class="script-phrase">我们先判断是上游暂时过载、网络 / 网关超时，还是客户端等待时间设置导致。请给出发生时间、模型、状态码、耗时、是否流式及 request ID；我们会分时段复测并记录成功率和延迟。临时错误可以评估退避重试或备用模型，但当前还不能据此承诺固定可用率。</p><button class="copy-script" type="button">复制回复</button></article>
+          <article class="talk-box supplier"><h3>转问上游</h3><p class="script-phrase">客户在【时间 + 时区】调用【模型 / 端点】遇到【500 / 503 / 504】，耗时【值】，request ID【值】。请确认是否存在服务事件 / 容量问题，建议超时、重试及退避参数是什么；请给该时段可核验的状态页 / 事件信息、区域影响范围及状态恢复通知方式。请勿仅回复“已恢复”，也请说明有无 SLA。</p><button class="copy-script" type="button">复制询问</button></article>
+        </div>
+        <p class="case-source">依据：<a href="https://docs.anthropic.com/en/api/errors" target="_blank" rel="noreferrer">Claude API 错误说明</a>列有 5xx / 504 / 529；<a href="https://ai.google.dev/gemini-api/docs/troubleshooting" target="_blank" rel="noreferrer">Gemini 排错指南</a>给出 429 / 503 的退避重试建议。Google 开发者社区存在用户报告 429 与 503 的公开讨论（属于用户报告，不能代替服务端诊断）；<a href="https://discuss.ai.google.dev/t/handling-429-503-errors-from-the-gemini-api/124640" target="_blank" rel="noreferrer">查看该讨论</a>。具体故障原因仍须看各自错误详情。</p>
+      </details>
+
+      <details class="talk-case">
+        <summary><span class="case-tag">上下文 / 长度</span><span>客户说：“长文本一发就报错，短问题却正常。”</span></summary>
+        <div class="talk-pair">
+          <article class="talk-box customer"><h3>回复下游</h3><p class="script-phrase">我们先检查输入 Token、历史对话、附件和最大输出设置是否超过该模型 / 接口限制。请给一条脱敏的最小复现样例、模型 ID、错误正文以及输入和输出 Token 用量；我们会逐步缩短输入定位边界，不先猜一个通用上下文数字。</p><button class="copy-script" type="button">复制回复</button></article>
+          <article class="talk-box supplier"><h3>转问上游</h3><p class="script-phrase">请给出【模型 ID + API 版本】下可用的最大输入上下文、最大输出 Token，以及两者是否共享总窗口；图片 / 文件 / 思考 Token 是否计入，超限返回什么错误？客户脱敏样例见【附件 / 摘要】，请按同一请求验证并给文档出处和限制说明。</p><button class="copy-script" type="button">复制询问</button></article>
+        </div>
+        <p class="case-source">依据：不同模型和接口的上下文限制并不通用，应以对应模型规格和错误响应为准；错误排查入口见 <a href="https://platform.openai.com/docs/guides/error-codes" target="_blank" rel="noreferrer">OpenAI API 错误码说明</a>。</p>
+      </details>
+
+      <details class="talk-case">
+        <summary><span class="case-tag">流式输出</span><span>客户说：“非流式正常，开了 stream 就没内容 / 中途断开。”</span></summary>
+        <div class="talk-pair">
+          <article class="talk-box customer"><h3>回复下游</h3><p class="script-phrase">我们会把请求参数、响应头和客户端读取方式一起核对。请确认接口是否支持流式，并提供脱敏请求、首个事件 / 错误事件、断开时间和客户端 SDK 版本；流式响应需要按事件逐段读取，网关或代理也可能影响连接。我们先做同条件对照测试再判断。</p><button class="copy-script" type="button">复制回复</button></article>
+          <article class="talk-box supplier"><h3>转问上游</h3><p class="script-phrase">请确认【模型 ID / 端点 / 协议版本】是否支持 stream，事件格式及结束标记是什么，是否有单次连接时长或空闲超时限制。客户非流式成功、流式失败的脱敏请求与事件日志已附，请在相同条件复现，并确认网关是否缓冲 / 改写事件。</p><button class="copy-script" type="button">复制询问</button></article>
+        </div>
+        <p class="case-source">依据：<a href="https://platform.openai.com/docs/guides/streaming-responses" target="_blank" rel="noreferrer">OpenAI Streaming Responses 文档</a>说明流式事件用法；实际端点支持情况须由具体上游确认。</p>
+      </details>
+
+      <details class="talk-case">
+        <summary><span class="case-tag">工具 / JSON</span><span>客户说：“普通对话好好的，函数调用 / JSON 输出不符合预期。”</span></summary>
+        <div class="talk-pair">
+          <article class="talk-box customer"><h3>回复下游</h3><p class="script-phrase">基础文本可用不代表工具调用或结构化输出也兼容。请提供当前端点、工具 / Schema 定义、请求参数和脱敏响应，并说明您期望的字段或调用行为；我们会确认这个模型及接口的具体支持范围，再针对您的样例实测。</p><button class="copy-script" type="button">复制回复</button></article>
+          <article class="talk-box supplier"><h3>转问上游</h3><p class="script-phrase">请逐项确认该模型 / 端点是否支持工具调用（含并行调用 / 严格模式，如适用）和 JSON Schema / 结构化输出；各自需要哪些参数、返回结构及限制？客户的脱敏 Schema 与请求附后，请提供可运行示例并按原样测试，标注已验证的版本和日期。</p><button class="copy-script" type="button">复制询问</button></article>
+        </div>
+        <p class="case-source">依据：能力需按模型和 API 端点逐项核实；可从 <a href="https://platform.openai.com/docs/guides/error-codes" target="_blank" rel="noreferrer">错误码文档</a>定位无效参数 / 请求问题，不能把协议兼容等同于功能一致。</p>
+      </details>
+
+      <details class="talk-case">
+        <summary><span class="case-tag">图片 / 文件</span><span>客户说：“文档 / 图片传了，但模型没看懂，支持多模态吗？”</span></summary>
+        <div class="talk-pair">
+          <article class="talk-box customer"><h3>回复下游</h3><p class="script-phrase">我先确认您调用的模型和接口是否支持这类输入，以及文件格式、大小、传入方式是否符合要求。请告诉我们文件类型、大小、接口和脱敏后的请求结构；敏感原件先不要发，能否解析需要按对应模型和实际样例验证。</p><button class="copy-script" type="button">复制回复</button></article>
+          <article class="talk-box supplier"><h3>转问上游</h3><p class="script-phrase">客户需输入【图片 / PDF / 其他文件】，文件约【类型 / 大小】，调用【模型 ID / 端点】。请确认该型号是否原生支持该输入，允许格式、大小 / 页数限制、URL 或 Base64 传法、是否有额外计费及数据留存规则；请给官方说明和可测试样例。</p><button class="copy-script" type="button">复制询问</button></article>
+        </div>
+        <p class="case-source">依据：各模型对文件类型和多模态输入的支持及限制不同；提交前按对应模型官方文档确认，不据此推断所有模型能力。</p>
+      </details>
+
+      <details class="talk-case">
+        <summary><span class="case-tag">费用对不上</span><span>客户说：“实际扣费比报价高，能帮忙核一下吗？”</span></summary>
+        <div class="talk-pair">
+          <article class="talk-box customer"><h3>回复下游</h3><p class="script-phrase">可以核对。请提供计费周期、模型 / 版本、调用量、账单明细和响应里的 usage 用量字段（隐去账号、Key 和业务内容）。我们会逐项核对输入 / 输出 Token、缓存、思考 Token、多模态单位、币种及汇率 / 税费口径；查清前不先判断是平台计费错误。</p><button class="copy-script" type="button">复制回复</button></article>
+          <article class="talk-box supplier"><h3>转问上游</h3><p class="script-phrase">针对【模型 ID / 版本 + 计费周期】，客户账单为【金额 / 单位】，usage 字段为【脱敏数据】。请提供该时间适用的输入 / 输出单价、缓存读写 / 思考 / 图片音频等附加计费口径、舍入规则和计费明细；请核对该 request ID 对应的实际用量与扣费，并说明差异项。</p><button class="copy-script" type="button">复制询问</button></article>
+        </div>
+        <p class="case-source">依据：模型价格与计量口径会因服务商、版本和功能不同；核对时以对应时段价格表、usage 响应和账单明细为准，不直接套用其他平台报价。</p>
+      </details>
+
+      <details class="talk-case">
+        <summary><span class="case-tag">回复质量</span><span>客户说：“同一个问题，怎么这次答得变差 / 和之前不一样？”</span></summary>
+        <div class="talk-pair">
+          <article class="talk-box customer"><h3>回复下游</h3><p class="script-phrase">我们会先确认是否仍是同一个模型版本、提示词、参数和上下文，再用同一组样例重复测试。请给前后两次的脱敏输入输出、模型 ID、时间和参数；单次回答差异不足以证明模型变更，我们会把可复现结果和版本信息一起反馈。</p><button class="copy-script" type="button">复制回复</button></article>
+          <article class="talk-box supplier"><h3>转问上游</h3><p class="script-phrase">同一脱敏请求【附件 / 摘要】在【时间 A】与【时间 B】输出有差异。请确认期间模型 ID / 版本、路由、系统提示或默认参数是否变化，是否存在动态别名；请提供变更公告 / 版本说明，并按固定请求复测。若无法固定版本，请明确告知。</p><button class="copy-script" type="button">复制询问</button></article>
+        </div>
+        <p class="case-source">依据：模型别名、版本和服务实现需向对应提供方核验；建议将模型 ID、调用时间和请求参数作为排查证据记录。</p>
+      </details>
+
+      <p class="talk-reminder">使用原则：先接住客户问题，说明正在核实；转问上游时换成具体型号、接口、指标、条件和证据要求。没有书面回复或实测结果，不把待确认内容说成已支持。</p>
+    </section>
     <p class="note">客户要自行调用时，继续查看 <a href="platform.html">平台注册和 API 对接</a>。</p>
     <footer>商务培训 · 本地学习资料 <span>内容更新于 2026-12-08</span></footer>
   </main>
+  <script>
+    document.querySelectorAll('.copy-script').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const phrase = button.parentElement.querySelector('.script-phrase')?.innerText || '';
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(phrase);
+          else {
+            const field = document.createElement('textarea'); field.value = phrase;
+            field.style.position = 'fixed'; field.style.opacity = '0'; document.body.appendChild(field);
+            field.select(); document.execCommand('copy'); field.remove();
+          }
+          const old = button.textContent; button.textContent = '已复制';
+          setTimeout(() => { button.textContent = old; }, 1400);
+        } catch (_) { button.textContent = '请手动选择复制'; }
+      });
+    });
+  </script>
 </body>
 </html>

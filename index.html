@@ -2,18 +2,128 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f8fa">
   <title>聚梦 API 商务培训</title>
   <link rel="stylesheet" href="css/train.css">
 </head>
 <body>
+  <div class="biz-intro" id="biz-intro" hidden>
+    <div class="biz-top">
+      <div>
+        <p class="biz-kicker" id="biz-kicker">我们的业务</p>
+        <h2 id="biz-title">我是聚梦 API，能做什么？</h2>
+        <p id="biz-copy" aria-live="polite">先看一条请求怎么走。看懂以后，再看带上图片和视频，最后看很多请求同时处理。</p>
+      </div>
+      <button class="biz-skip" id="biz-skip" type="button">跳过</button>
+    </div>
+    <div class="biz-gate" id="biz-gate">
+      <b>我是聚梦 API<br>能做什么？</b>
+      <p>点开始学习，听关键步骤，看一遍请求怎么走。</p>
+      <button id="biz-start" type="button">开始学习</button>
+    </div>
+    <div class="biz-open-card" id="biz-open-card"><b>我是聚梦 API<br>能做什么？</b></div>
+    <div class="biz-stage-wrap">
+      <div class="biz-stage" id="biz-stage">
+        <svg class="biz-lines" id="biz-svg" viewBox="0 0 1100 620" aria-hidden="true"></svg>
+        <p class="biz-phase" id="biz-phase"></p>
+        <aside class="biz-app biz-chat">
+          <header class="biz-winbar"><i></i><i></i><i></i><b>客户应用</b></header>
+          <div class="biz-chat-head"><span class="biz-avatar">客</span><div><b>张经理</b><small>在线</small></div></div>
+          <div class="biz-thread">
+            <div class="biz-bubble is-user">
+              <div class="biz-attach">
+                <span>已识别</span>
+                <figure><img src="images/gen-sample.png" alt="客户发来的图片"><figcaption>图片</figcaption></figure>
+                <figure class="is-clip"><video src="images/gen-sample.mp4" muted playsinline preload="metadata" tabindex="-1"></video><figcaption>视频</figcaption></figure>
+              </div>
+              <p id="biz-user-text"></p>
+            </div>
+            <div class="biz-bubble is-bot"><p id="biz-bot-text"></p></div>
+            <ol class="biz-queue" id="biz-text-queue"></ol>
+          </div>
+          <div class="biz-chips" id="biz-text-chips"><span>参考图.png</span><span>讲解.mp4</span></div>
+          <div class="biz-composer"><span class="biz-plus">+</span><div class="biz-input" id="biz-input"></div><span class="biz-send">发送</span></div>
+        </aside>
+        <aside class="biz-app biz-image">
+          <header class="biz-winbar"><i></i><i></i><i></i><b>生图工作台</b></header>
+          <div class="biz-tool">
+            <div class="biz-field"><small>模型</small><b>Seedream</b></div>
+            <div class="biz-field"><small>提示词</small><p>室内人像，自然光，半身</p></div>
+            <div class="biz-pills"><em class="is-on">1:1</em><em>3:4</em><em>16:9</em><span>1 张</span></div>
+            <div class="biz-chips" id="biz-image-chips"><span>参考图.jpg</span></div>
+            <ol class="biz-queue" id="biz-image-queue"></ol>
+            <div class="biz-canvas">
+              <button class="biz-open" id="biz-open-image" type="button">
+                <img src="images/gen-sample.png" alt="生成的图片">
+                <em>点击打开</em>
+              </button>
+              <p class="biz-wait"><i class="biz-spin"></i><span>正在生成</span></p>
+            </div>
+            <div class="biz-go">生成图片</div>
+          </div>
+        </aside>
+        <aside class="biz-app biz-video">
+          <header class="biz-winbar"><i></i><i></i><i></i><b>生视频工作台</b></header>
+          <div class="biz-tool">
+            <div class="biz-field"><small>模型</small><b>Kling</b></div>
+            <div class="biz-pills"><em class="is-on">5 秒</em><em>10 秒</em><em class="is-on">16:9</em><em>9:16</em></div>
+            <div class="biz-field"><small>提示词</small><p>一只白猫在阳光下的木地板上走路</p></div>
+            <div class="biz-chips" id="biz-video-chips"><span>首帧图.jpg</span><span>参考视频.mp4</span></div>
+            <div class="biz-clips" id="biz-video-clips">
+              <figure><img src="images/gen-sample.png" alt="首帧图"><figcaption>首帧图</figcaption></figure>
+              <figure class="is-clip"><video src="images/gen-sample.mp4" muted playsinline preload="metadata" tabindex="-1"></video><figcaption>参考视频</figcaption></figure>
+            </div>
+            <ol class="biz-queue" id="biz-video-queue"></ol>
+            <div class="biz-player">
+              <button class="biz-open" id="biz-open-video" type="button">
+                <video src="images/gen-sample.mp4" muted preload="auto" playsinline tabindex="-1"></video>
+                <i aria-hidden="true"></i>
+                <em>点击播放</em>
+              </button>
+              <div class="biz-timeline"><b></b><span>00:05</span></div>
+              <p class="biz-wait"><i class="biz-spin"></i><span>正在生成</span></p>
+            </div>
+            <div class="biz-go">生成视频</div>
+          </div>
+        </aside>
+        <article class="biz-node biz-end" style="left:86px;top:214px"><b>终端客户</b><span>他们自己的客户</span></article>
+        <article class="biz-node biz-end" style="left:86px;top:406px"><b>终端客户</b><span>先进入对方</span></article>
+        <article class="biz-node biz-peer" style="left:286px;top:310px"><b>合作方</b><span>也是中转站</span></article>
+        <article class="biz-node biz-hub" style="left:640px;top:310px"><b>聚梦 API</b><span>中转站</span></article>
+        <article class="biz-node biz-up" data-slot="0" style="left:980px;top:150px"><small>上游</small><b></b></article>
+        <article class="biz-node biz-up is-main" data-slot="1" style="left:980px;top:310px"><small>上游</small><b></b></article>
+        <article class="biz-node biz-up" data-slot="2" style="left:980px;top:430px"><small>上游</small><b></b></article>
+        <article class="biz-node biz-up" data-slot="3" style="left:980px;top:540px"><small>上游</small><b></b></article>
+        <svg class="biz-cursor" id="biz-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.2l12.2 9.1-5.4 1.1 2.2 6.4-2.3.8-2.2-6.3-4.5 3.2z" fill="#16324a" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="biz-foot">
+      <ol class="biz-steps" id="biz-steps">
+        <li data-step="text">文本</li>
+        <li data-step="image">生图</li>
+        <li data-step="video">生视频</li>
+        <li data-step="partner">对方接入</li>
+      </ol>
+      <div class="biz-progress" aria-hidden="true"><span id="biz-progress"></span></div>
+    </div>
+    <div class="biz-sub" id="biz-sub" hidden>
+      <small>旁白</small>
+      <p id="biz-sub-text"></p>
+    </div>
+    <div class="biz-viewer" id="biz-viewer" hidden>
+      <button class="biz-viewer-x" id="biz-viewer-x" type="button">关闭</button>
+      <img id="biz-viewer-img" alt="生成的图片" src="images/gen-sample.png">
+      <video id="biz-viewer-video" controls playsinline src="images/gen-sample.mp4"></video>
+    </div>
+  </div>
+  <button class="biz-replay" id="biz-replay" type="button" hidden>重新播放</button>
   <header class="top">
     <a class="brand" href="index.html"><span class="brand-mark">J</span><span>聚梦 API 商务培训<small>jumengai.com · 本地学习中心</small></span></a>
     <nav class="nav" aria-label="主导航">
       <a href="index.html" aria-current="page">学习首页</a>
       <a href="video.html">视频课程</a>
-      <a href="course.html">培训课件</a>
+      <a href="course.html">课件与计费</a>
       <a href="sheets.html">询价与测试</a>
       <a href="platform.html">平台对接</a>
           <a href="exam.html">结业自测</a>
@@ -28,7 +138,8 @@
         <p class="lead">从基础概念到客户对接，按顺序完成四步。前三步先独立学习，完成核实和测试后，再进入客户接入环节。</p>
         <div class="hero-actions">
           <a class="button primary" href="video.html">从视频课程开始 <span aria-hidden="true">→</span></a>
-          <a class="button secondary" href="course.html">查看培训课件</a>
+          <a class="button secondary" href="course.html">在线学习课件</a>
+          <button class="tour-trigger" id="open-learning-tour" type="button">查看学习步骤</button>
         </div>
       </div>
       <aside class="hero-aside" aria-label="四步学习顺序">
@@ -59,7 +170,10 @@
           <h3>阅读：掌握商务要点</h3>
           <p>先看 31 页主课件，再看 14 页计费专题，掌握采购核实、销售边界和报价口径。</p>
           <span class="card-outcome">完成标志：知道要核实什么、哪些不能承诺</span>
-          <a class="card-link" href="course.html">查看并下载课件 <span aria-hidden="true">↗</span></a>
+          <div class="card-links">
+            <a class="card-link" href="course.html">学习主课件 <span aria-hidden="true">↗</span></a>
+            <a class="card-link" href="billing.html">学习计费专题 <span aria-hidden="true">↗</span></a>
+          </div>
         </li>
         <li class="learning-card">
           <div class="card-topline"><span class="step-number">03</span><span class="card-label">实操核验</span></div>
@@ -86,5 +200,112 @@
     <aside class="price-note"><span class="note-icon">i</span><p><strong>报价提醒</strong> 课件中的价格仅为资料快照。对外报价前，请重新核对控制台价格与上游报价。</p></aside>
     <footer>商务培训 · 本地学习资料 <span>内容更新于 2026-12-08</span></footer>
   </main>
+  <div class="tour-backdrop" id="learning-tour" hidden>
+    <div class="tour-dim" id="tour-dim-top"></div><div class="tour-dim" id="tour-dim-left"></div>
+    <div class="tour-dim" id="tour-dim-right"></div><div class="tour-dim" id="tour-dim-bottom"></div>
+    <div class="tour-spotlight" id="tour-spotlight" aria-hidden="true"></div>
+    <section class="tour-tip" role="dialog" aria-labelledby="tour-title" aria-describedby="tour-copy">
+      <button class="tour-close" id="close-learning-tour" type="button" aria-label="关闭学习导览">×</button>
+      <p class="eyebrow" id="tour-step-label">第 1 步 / 共 4 步</p>
+      <div class="tour-progress" aria-hidden="true"><span id="tour-progress-fill"></span></div>
+      <h2 id="tour-title">先点这里</h2>
+      <p id="tour-copy" class="tour-copy"></p>
+      <p id="tour-instruction" class="tour-instruction">点击高亮卡片里的入口，或按“下一处”看下一步。</p>
+      <div class="tour-controls">
+        <button class="button secondary" id="tour-prev" type="button">上一步</button>
+        <button class="button primary" id="tour-next" type="button">下一处</button>
+      </div>
+      <div class="tour-bottom"><span id="tour-route-caption"></span><button id="tour-skip" type="button">跳过引导</button></div>
+    </section>
+  </div>
+  <script src="js/biz-intro.js"></script>
+  <script>
+    (() => {
+      const tour = document.querySelector('#learning-tour');
+      const steps = [
+        { title: '先点这里：视频课程', copy: '从首页第 1 张“看视频”卡片进入。先看 8 段基础内容，认识模型、协议、Token 和计费。', selector: '.learning-card:nth-child(1)', gate: '第 1 步 · 建立基础认知' },
+        { title: '再点这里：培训课件', copy: '回到首页第 2 张“阅读”卡片。主课件和计费专题各有一页，先看主课件，再看计费专题。', selector: '.learning-card:nth-child(2)', gate: '第 2 步 · 掌握商务要点' },
+        { title: '接着点这里：询价与测试', copy: '回到首页第 3 张“做表”卡片。询价、测试、记录结果，再整理模型产品卡。', selector: '.learning-card:nth-child(3)', gate: '第 3 步 · 核验并建档' },
+        { title: '最后点这里：平台对接', copy: '前三步完成后，再从首页第 4 张卡片进入，学习如何带客户注册、建密钥和接入。', selector: '.learning-card:nth-child(4)', gate: '第 4 步 · 带客户实操' }
+      ];
+      let current = 0;
+      const $ = (selector) => document.querySelector(selector);
+      const dim = { top: $('#tour-dim-top'), left: $('#tour-dim-left'), right: $('#tour-dim-right'), bottom: $('#tour-dim-bottom') };
+      let target = null;
+      function placeSpotlight() {
+        if (tour.hidden || !target) return;
+        const r = target.getBoundingClientRect();
+        const pad = 7, x = Math.max(8, r.left - pad), y = Math.max(8, r.top - pad);
+        const right = Math.min(innerWidth - 8, r.right + pad), bottom = Math.min(innerHeight - 8, r.bottom + pad);
+        const left = Math.max(0, x), top = Math.max(0, y);
+        Object.assign(dim.top.style, { left: '0', top: '0', width: '100%', height: `${top}px` });
+        Object.assign(dim.left.style, { left: '0', top: `${top}px`, width: `${left}px`, height: `${bottom-top}px` });
+        Object.assign(dim.right.style, { left: `${right}px`, top: `${top}px`, width: `${innerWidth-right}px`, height: `${bottom-top}px` });
+        Object.assign(dim.bottom.style, { left: '0', top: `${bottom}px`, width: '100%', height: `${innerHeight-bottom}px` });
+        const ring = $('#tour-spotlight'); Object.assign(ring.style, { left: `${left}px`, top: `${top}px`, width: `${right-left}px`, height: `${bottom-top}px` });
+        const tip = document.querySelector('.tour-tip');
+        const tr = tip.getBoundingClientRect();
+        let tx = r.right + 18;
+        if (tx + tr.width > innerWidth - 12) tx = r.left - tr.width - 18;
+        if (tx < 12) tx = Math.max(12, Math.min(innerWidth-tr.width-12, r.left));
+        let ty = r.top + r.height/2 - tr.height/2;
+        ty = Math.max(12, Math.min(innerHeight-tr.height-12, ty));
+        Object.assign(tip.style, { left: `${tx}px`, top: `${ty}px` });
+      }
+      function render() {
+        const step = steps[current];
+        $('#tour-step-label').textContent = `第 ${current + 1} 步 / 共 ${steps.length} 步`;
+        $('#tour-title').textContent = step.title;
+        $('#tour-copy').textContent = step.copy;
+        $('#tour-route-caption').textContent = step.gate;
+        target = document.querySelector(step.selector);
+        $('#tour-progress-fill').style.width = `${((current + 1) / steps.length) * 100}%`;
+        $('#tour-prev').disabled = current === 0;
+        $('#tour-next').textContent = current === steps.length - 1 ? '完成引导' : '下一处';
+        requestAnimationFrame(placeSpotlight);
+      }
+      function closeTour() {
+        tour.hidden = true;
+        document.body.classList.remove('tour-open');
+        try { localStorage.setItem('jumeng-learning-tour-seen', '1'); sessionStorage.removeItem('jumeng-learning-tour-step'); } catch (_) {}
+      }
+      function openTour(startAt = 0) {
+        current = Number(startAt);
+        current = Math.max(0, Math.min(steps.length - 1, current));
+        render(); tour.hidden = false; document.body.classList.add('tour-open');
+        target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        requestAnimationFrame(placeSpotlight);
+      }
+      $('#open-learning-tour').addEventListener('click', () => openTour(0));
+      $('#close-learning-tour').addEventListener('click', closeTour);
+      $('#tour-skip').addEventListener('click', closeTour);
+      $('#tour-prev').addEventListener('click', () => { if (current > 0) { current--; render(); } });
+      $('#tour-next').addEventListener('click', () => { if (current < steps.length - 1) { current++; render(); } else closeTour(); });
+      document.addEventListener('click', (event) => {
+        const link = event.target.closest('.learning-card .card-link');
+        if (!tour.hidden && link && target?.contains(link)) { try { sessionStorage.setItem('jumeng-learning-tour-step', String(Math.min(current + 1, steps.length - 1))); localStorage.setItem('jumeng-learning-tour-seen', '1'); } catch (_) {} }
+      });
+      $('#learning-tour').addEventListener('click', (event) => { if (event.target === tour) closeTour(); });
+      window.addEventListener('resize', placeSpotlight);
+      window.addEventListener('scroll', placeSpotlight, { passive: true });
+      window.addEventListener('pageshow', () => {
+        try {
+          const next = sessionStorage.getItem('jumeng-learning-tour-step');
+          if (next !== null) { sessionStorage.removeItem('jumeng-learning-tour-step'); openTour(Number(next)); }
+        } catch (_) {}
+      });
+      document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !tour.hidden) closeTour(); });
+      function maybeOpenTour() {
+        try {
+          const next = sessionStorage.getItem('jumeng-learning-tour-step');
+          if (next !== null) { sessionStorage.removeItem('jumeng-learning-tour-step'); openTour(Number(next)); }
+          else if (!localStorage.getItem('jumeng-learning-tour-seen')) openTour(0);
+        } catch (_) {}
+      }
+      const intro = document.getElementById('biz-intro');
+      if (intro && !intro.hidden) document.addEventListener('biz-intro-done', maybeOpenTour, { once: true });
+      else maybeOpenTour();
+    })();
+  </script>
 </body>
 </html>
