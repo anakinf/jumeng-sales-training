@@ -74,9 +74,22 @@
     { at: 52200, cls: "is-flow is-partner", step: "partner", kicker: "接入关系", title: "对方也是中转站，接入我们", copy: "他们自己的客户先进入他们。他们再接入聚梦 API，由我们继续转发上游。", voice: "peer", card: "对方接入", cardVoice: "c-peer", ups: ["", "上游模型", "", ""] }
   ];
 
+  var portrait = false;
+  var movers = [].slice.call(stage.querySelectorAll(".biz-app, .biz-node"));
+  var savedPlace = movers.map(function (el) {
+    return { el: el, left: el.style.left, top: el.style.top, width: el.style.width, height: el.style.height, minHeight: el.style.minHeight };
+  });
+
   function curve(x1, y1, x2, y2) {
     var dx = Math.max(70, (x2 - x1) * 0.45);
     return "M " + x1 + " " + y1 + " C " + (x1 + dx) + " " + y1 + ", " + (x2 - dx) + " " + y2 + ", " + x2 + " " + y2;
+  }
+
+  function curveV(x1, y1, x2, y2) {
+    var dy = y2 - y1;
+    var bend = Math.max(36, Math.abs(dy) * 0.45);
+    var dir = dy >= 0 ? 1 : -1;
+    return "M " + x1 + " " + y1 + " C " + x1 + " " + (y1 + dir * bend) + ", " + x2 + " " + (y2 - dir * bend) + ", " + x2 + " " + y2;
   }
 
   function addPacket(d, back) {
@@ -90,7 +103,7 @@
   }
 
   function addLink(name, x1, y1, x2, y2) {
-    var d = curve(x1, y1, x2, y2);
+    var d = portrait ? curveV(x1, y1, x2, y2) : curve(x1, y1, x2, y2);
     var path = document.createElementNS(SVGNS, "path");
     path.setAttribute("d", d);
     path.setAttribute("class", "biz-line");
@@ -98,6 +111,30 @@
     svg.appendChild(path);
     addPacket(d, false).dataset.link = name;
     addPacket(d, true).dataset.link = name;
+  }
+
+  function clearBoard() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    stage.querySelectorAll(".biz-packet").forEach(function (el) { el.remove(); });
+  }
+
+  function put(el, left, top, extra) {
+    if (!el) return;
+    el.style.left = left + "px";
+    el.style.top = top + "px";
+    el.style.width = extra && extra.w ? extra.w + "px" : "";
+    el.style.height = extra && extra.h ? extra.h + "px" : "";
+    el.style.minHeight = extra && extra.minH ? extra.minH + "px" : "";
+  }
+
+  function restorePlaces() {
+    savedPlace.forEach(function (item) {
+      item.el.style.left = item.left;
+      item.el.style.top = item.top;
+      item.el.style.width = item.width;
+      item.el.style.height = item.height;
+      item.el.style.minHeight = item.minHeight;
+    });
   }
 
   function draw() {
@@ -109,6 +146,51 @@
     addLink("e0", 160, 214, 212, 290);
     addLink("e1", 160, 406, 212, 330);
     addLink("peer", 360, 310, 556, 310);
+  }
+
+  function drawPortrait() {
+    var ends = stage.querySelectorAll(".biz-end");
+    stage.querySelectorAll(".biz-app").forEach(function (el) { put(el, 16, 0, { w: 388, h: 320 }); });
+    put(stage.querySelector(".biz-hub"), 210, 430, { w: 128, minH: 128 });
+    put(ups[0], 74, 690, { w: 124 });
+    put(ups[1], 210, 575, { w: 164 });
+    put(ups[2], 210, 690, { w: 124 });
+    put(ups[3], 346, 690, { w: 124 });
+    put(ends[0], 112, 80, { w: 150 });
+    put(ends[1], 308, 80, { w: 150 });
+    put(stage.querySelector(".biz-peer"), 210, 220, { w: 160 });
+    addLink("app", 210, 320, 210, 430);
+    addLink("u1", 210, 430, 210, 575);
+    addLink("u0", 210, 430, 74, 690);
+    addLink("u2", 210, 430, 210, 690);
+    addLink("u3", 210, 430, 346, 690);
+    addLink("e0", 112, 80, 210, 220);
+    addLink("e1", 308, 80, 210, 220);
+    addLink("peer", 210, 220, 210, 430);
+  }
+
+  function applyLayout() {
+    portrait = window.matchMedia("(max-width: 720px)").matches;
+    stage.classList.toggle("is-portrait", portrait);
+    if (portrait) {
+      stage.style.width = "420px";
+      stage.style.height = "740px";
+      svg.setAttribute("viewBox", "0 0 420 740");
+      svg.style.width = "420px";
+      svg.style.height = "740px";
+    } else {
+      stage.style.width = "";
+      stage.style.height = "";
+      svg.setAttribute("viewBox", "0 0 1100 620");
+      svg.style.width = "";
+      svg.style.height = "";
+      restorePlaces();
+    }
+    clearBoard();
+    if (portrait) drawPortrait();
+    else draw();
+    syncLines();
+    fit();
   }
 
   function fillList(id, items) {
@@ -170,7 +252,7 @@
   function stagePoint(el) {
     var sr = stage.getBoundingClientRect();
     var r = el.getBoundingClientRect();
-    var scale = sr.width / 1100 || 1;
+    var scale = sr.width / (portrait ? 420 : 1100) || 1;
     return {
       x: (r.left + r.width / 2 - sr.left) / scale,
       y: (r.top + r.height / 2 - sr.top) / scale
@@ -208,6 +290,7 @@
     var text = VOICE[id] || "";
     if (subText) subText.textContent = text;
     if (sub) sub.hidden = !text;
+    if (portrait) window.requestAnimationFrame(fit);
     function end() {
       if (token !== speakToken) return;
       speakToken += 1;
@@ -444,7 +527,9 @@
   function fit() {
     var wrap = stage.parentElement;
     if (!wrap.clientWidth || !wrap.clientHeight) return;
-    stage.style.transform = "scale(" + Math.min(wrap.clientWidth / 1100, wrap.clientHeight / 620) + ")";
+    var sw = portrait ? 420 : 1100;
+    var sh = portrait ? 740 : 620;
+    stage.style.transform = "scale(" + Math.min(wrap.clientWidth / sw, wrap.clientHeight / sh) + ")";
   }
 
   fillList("biz-text-queue", ["上海今天天气", "翻译这封邮件", "总结会议纪要"]);
@@ -498,9 +583,14 @@
     });
   }
 
-  draw();
-  window.addEventListener("resize", fit);
-  if (window.visualViewport) window.visualViewport.addEventListener("resize", fit);
+  function onResize() {
+    var next = window.matchMedia("(max-width: 720px)").matches;
+    if (next !== portrait) applyLayout();
+    else fit();
+  }
+  applyLayout();
+  window.addEventListener("resize", onResize);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", onResize);
   document.getElementById("biz-skip").addEventListener("click", finish);
   document.getElementById("biz-start").addEventListener("click", begin);
   if (replay) replay.addEventListener("click", begin);
