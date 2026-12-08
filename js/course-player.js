@@ -1,12 +1,12 @@
 (function () {
   var SLIDE_W = 1280;
   var SLIDE_H = 720;
-  var STORAGE_KEY = "jumeng-course-player-v1";
+  var STORAGE_KEY = "jumeng-course-player-v2";
 
   var META = {
     main: {
       title: "主课件",
-      bg: { 29: "#0A0A0A" },
+      bg: { 30: "#0A0A0A" },
       groups: [
         { label: "开场", slides: [{ n: 1, title: "封面" }] },
         { label: "第一章 · 认识中转站", slides: [
@@ -28,28 +28,29 @@
         { label: "第三章 · 向上游采购", slides: [
           { n: 14, title: "上游供应商应该提供什么？" },
           { n: 15, title: "如何确认是否支持官方能力？" },
-          { n: 16, title: "TPM、RPM、并发是什么？"},
-          { n: 17, title: "模型价格应该怎么问？" },
-          { n: 18, title: "如何判断供应商是否可靠？" },
-          { n: 19, title: "上游询价实战演练" },
-          { n: 20, title: "采购前必须完成的确认事项" }
+          { n: 16, title: "TPM、RPM、并发是什么？" },
+          { n: 17, title: "TTFT、TPOT、TPS、QPS 是什么？" },
+          { n: 18, title: "模型价格应该怎么问？" },
+          { n: 19, title: "如何判断供应商是否可靠？" },
+          { n: 20, title: "上游询价实战演练" },
+          { n: 21, title: "采购前必须完成的确认事项" }
         ] },
         { label: "第四章 · 下游销售", slides: [
-          { n: 21, title: "模型到底有哪些能力？" },
-          { n: 22, title: "输入能力和输出能力不能混淆" },
-          { n: 23, title: "如何制作模型能力产品卡？" },
-          { n: 24, title: "如何根据客户需求推荐模型？" },
-          { n: 25, title: "如何向下游客户介绍模型？" }
+          { n: 22, title: "模型到底有哪些能力？" },
+          { n: 23, title: "输入能力和输出能力不能混淆" },
+          { n: 24, title: "如何制作模型能力产品卡？" },
+          { n: 25, title: "如何根据客户需求推荐模型？" },
+          { n: 26, title: "如何向下游客户介绍模型？" }
         ] },
         { label: "第五章 · 实战与红线", slides: [
-          { n: 26, title: "案例一：声称支持 OpenAI 全协议" },
-          { n: 27, title: "案例二：声称支持联网搜索" },
-          { n: 28, title: "案例三：声称不限并发" },
-          { n: 29, title: "六个禁止事项" }
+          { n: 27, title: "案例一：声称支持 OpenAI 全协议" },
+          { n: 28, title: "案例二：声称支持联网搜索" },
+          { n: 29, title: "案例三：声称不限并发" },
+          { n: 30, title: "六个禁止事项" }
         ] },
         { label: "第六章 · 流程与考核", slides: [
-          { n: 30, title: "商务标准工作流程" },
-          { n: 31, title: "培训考核" }
+          { n: 31, title: "商务标准工作流程" },
+          { n: 32, title: "培训考核" }
         ] }
       ]
     },

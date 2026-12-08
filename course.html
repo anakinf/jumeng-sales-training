@@ -21,7 +21,7 @@
   <main class="wrap course-page">
     <p class="kicker"><span class="status-dot"></span> 培训资料</p>
     <h1>在线学习课件</h1>
-    <p class="lead">这一页是 31 页主课件。四类模型的计费和选型在<a href="billing.html">计费专题</a>；第 16 页另有<a href="#metric-training">四项性能指标补充讲解</a>。方向键或按钮翻页，进度会留在这台电脑上。</p>
+    <p class="lead">这一页是 32 页主课件。四类模型的计费和选型在<a href="billing.html">计费专题</a>。方向键或按钮翻页，进度会留在这台电脑上。</p>
 
     <div class="course-layout">
       <aside class="outline" aria-labelledby="outline-title">
@@ -34,7 +34,7 @@
 
       <section class="player" aria-label="课件播放器">
         <div class="deck-switch" aria-label="选择课件">
-          <a href="course.html" aria-current="page">主课件 · 31 页</a>
+          <a href="course.html" aria-current="page">主课件 · 32 页</a>
           <a href="billing.html">计费专题 · 14 页</a>
         </div>
         <div class="stage" id="stage">
@@ -43,7 +43,7 @@
         <div class="player-bar">
           <button class="button secondary" id="prev" type="button">上一页</button>
           <div class="player-status">
-            <strong id="slide-label">1 / 31</strong>
+            <strong id="slide-label">1 / 32</strong>
             <span id="slide-title"></span>
           </div>
           <button class="button primary" id="next" type="button">下一页</button>
@@ -58,45 +58,12 @@
       </section>
     </div>
 
-    <section class="metric-extension" id="metric-training" aria-labelledby="metric-training-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">第 16 页补充学习</p><h2 id="metric-training-title">另外四项指标：TTFT、TPOT、TPS、QPS</h2></div>
-        <p>原课件已讲 RPM、TPM、并发和上下文；这里补充“生成速度与请求处理能力”。</p>
-      </div>
-      <div class="metric-extension-grid">
-        <article class="metric-extension-card">
-          <span class="metric-chip">首字等待</span><h3>TTFT · 首 Token 延迟</h3>
-          <p>从发出请求到收到第一个输出 Token 的时间。它反映用户开始看到回答前要等多久。输入越长、服务处理状态不同，测量结果也会变化。</p>
-          <p class="metric-question"><strong>问上游：</strong>请提供 TTFT 的计时起止定义和 P50 / P95，并注明模型、端点、区域、输入长度、并发和测试日期。</p>
-        </article>
-        <article class="metric-extension-card">
-          <span class="metric-chip">连续输出</span><h3>TPOT · 每输出 Token 间隔</h3>
-          <p>第一个 Token 出来后，后续输出 Token 之间平均要等多久。数值越短，连续生成通常越顺。它和 TTFT 关注的是不同阶段。</p>
-          <p class="metric-question"><strong>问上游：</strong>TPOT 从哪一个 Token 开始统计？是否排除首字等待？请在相同输入、输出长度和流式条件下给 P50 / P95。</p>
-        </article>
-        <article class="metric-extension-card">
-          <span class="metric-chip">Token 吞吐</span><h3>TPS · 每秒 Token 数</h3>
-          <p>单位时间生成的 Token 数。务必区分“单请求 / 单用户 TPS”和“系统汇总 TPS”，并说明统计的是输出 Token 还是其他口径。视频中的 1000 ÷ TPOT（毫秒）只是近似换算示例。</p>
-          <p class="metric-question"><strong>问上游：</strong>请给 TPS 计算公式、统计范围、并发条件、样本数和输出长度；此结果是单用户速度还是系统总吞吐？</p>
-        </article>
-        <article class="metric-extension-card">
-          <span class="metric-chip">请求处理</span><h3>QPS · 每秒请求数</h3>
-          <p>服务每秒处理的请求数，常用于描述系统请求处理能力。它不等于 TPS，也不等于同时处理中的请求数（并发）；要确认统计口径和测试负载。</p>
-          <p class="metric-question"><strong>问上游：</strong>QPS 是按收到的请求还是成功完成的请求统计？请附并发梯度、成功率、错误率、测试时长及 P50 / P95。</p>
-        </article>
-      </div>
-      <div class="metric-extension-bottom">
-        <div><h3>怎样一起问，什么时候拆开问？</h3><p><strong>初次询价统一发一条清单</strong>，让上游逐项回复四项定义、数值和测试条件；客户只关心某个体验或高峰场景时，再按场景追问 TTFT / TPOT 或 TPS / QPS。第 16 页的 RPM / TPM 和并发另列，不要混成一个“速度”数字。</p></div>
-        <div class="metric-script"><p class="comm-label">可复制的统一询问</p><p id="metric-script-text">您好，我们在评估【模型 ID / 版本 + API 端点】，请按项提供 TTFT、TPOT、TPS、QPS 的定义、单位和数据来源，并区分官方规格、贵方实测、未测试。实测请注明日期、区域、输入 / 输出长度、流式设置、并发梯度、样本数、P50 / P95、成功率和错误率。请说明 TPS 是单用户还是系统汇总，QPS 按接收还是成功完成请求统计。未测试的项目请写“未测”，不要用单一 TPS 或“不限并发”替代完整数据。</p><button class="copy-metric-script" type="button">复制询问</button></div>
-      </div>
-    </section>
-
     <section class="course-files" aria-labelledby="course-files-title">
       <div class="file-list-heading"><div><p class="eyebrow">原文件</p><h2 id="course-files-title">需要时再下载 PPT</h2></div><span>2 个文件</span></div>
       <div class="file-list">
         <a class="file-row course-file-row" download href="2.培训教程/聚梦API一站式AI大模型API聚合网关商务实战培训_V1.0_31页.pptx" aria-label="下载聚梦API一站式AI大模型API聚合网关商务实战培训_V1.0_31页.pptx">
           <span class="ppt-file-icon" aria-hidden="true"><svg viewBox="0 0 40 46"><path class="ppt-sheet" d="M9 2h17l10 10v29a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Z"/><path class="ppt-fold" d="M26 2v9a2 2 0 0 0 2 2h8"/><path class="ppt-tab" d="M2 18h22v20H2a2 2 0 0 1-2-2V20a2 2 0 0 1 2-2Z"/><path class="ppt-p" d="M7 32V23h4c2 0 3 1 3 3s-1 3-3 3H9v3Z"/></svg></span>
-          <span class="file-info"><strong>聚梦API一站式AI大模型API聚合网关商务实战培训_V1.0_31页.pptx</strong><small>主课件 · 31 页 · 协议、采购、销售、实战与考核</small></span>
+          <span class="file-info"><strong>聚梦API一站式AI大模型API聚合网关商务实战培训_V1.0_31页.pptx</strong><small>原 PPT · 31 页。在线播放为 32 页，第 17 页是速度指标</small></span>
           <span class="file-action">下载 <b aria-hidden="true">↓</b></span>
         </a>
         <a class="file-row course-file-row" download href="2.培训教程/聚梦API_四类模型区别与计费_视觉修正版.pptx" aria-label="下载聚梦API_四类模型区别与计费_视觉修正版.pptx">
@@ -109,23 +76,7 @@
 
     <p class="note">看完课件后，用<a href="sheets.html">询价、测试与建档表格</a>把核验结果记录下来。概念题可以到<a href="exam.html">结业自测</a>检查。</p>
   </main>
-  <script src="preview/decks.js"></script>
-  <script src="js/course-player.js"></script>
-  <script>
-    document.querySelector('.copy-metric-script')?.addEventListener('click', async (event) => {
-      const button = event.currentTarget;
-      const text = document.getElementById('metric-script-text')?.innerText || '';
-      try {
-        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
-        else {
-          const field = document.createElement('textarea'); field.value = text;
-          field.style.position = 'fixed'; field.style.opacity = '0'; document.body.appendChild(field);
-          field.select(); document.execCommand('copy'); field.remove();
-        }
-        const old = button.textContent; button.textContent = '已复制';
-        setTimeout(() => { button.textContent = old; }, 1400);
-      } catch (_) { button.textContent = '请手动选择复制'; }
-    });
-  </script>
+  <script src="preview/decks.js?v=33"></script>
+  <script src="js/course-player.js?v=33"></script>
 </body>
 </html>
