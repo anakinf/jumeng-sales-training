@@ -216,6 +216,7 @@ code, .mono { padding: 1px 5px; border-radius: 5px; background: #edf2f5; color: 
 .comm-label { margin: 0 0 4px; color: var(--teal); font-size: 10px; font-weight: 800; letter-spacing: .08em; }
 .communication-card.downstream .comm-label { color: var(--navy); }
 .communication-card h3 { margin-bottom: 9px; font-size: 15px; }
+.communication-card .script-phrase { margin: 0; padding: 12px 13px; border-radius: 8px; background: #f4f7f9; color: #3f5362; font-size: 12px; line-height: 1.8; }
 .communication-card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; }
 .communication-card li + li { margin-top: 5px; }
 .price-variables { margin-top: 20px; }
@@ -250,18 +251,24 @@ code, .mono { padding: 1px 5px; border-radius: 5px; background: #edf2f5; color: 
 .needs-review .result-status { color: #a56326; }
 .quiz-result p { margin: 0; color: var(--muted); font-size: 12px; }
 .quiz-result > a { color: var(--teal); font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-.sourcing-guide { margin-top: 30px; }
+.sheet-steps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.sheet-steps a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: white; color: var(--navy); font-size: 13px; font-weight: 680; text-decoration: none; }
+.sheet-steps a:hover { border-color: #b7cdd4; background: #f8fbfc; }
+.sheet-steps b { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: var(--teal-soft); color: var(--teal); font-size: 10px; }
+#step-source, #step-talk, #step-test, #step-files, #talk-library { scroll-margin-top: 92px; }
+.sourcing-guide { margin-top: 26px; }
 .sourcing-guide .section-heading { margin-bottom: 12px; }
-.source-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 11px; }
-.source-card { grid-column: span 2; }
-.source-card:nth-child(4), .source-card:nth-child(5) { grid-column: span 3; }
-.source-card { padding: 16px 17px; border: 1px solid var(--line); border-radius: 12px; background: white; }
-.source-tag { display: inline-block; margin-bottom: 7px; padding: 3px 7px; border-radius: 5px; background: var(--blue-soft); color: var(--teal); font-size: 10px; font-weight: 750; }
-.source-card h3 { margin: 0 0 6px; font-size: 16px; }
-.source-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
-.source-card .source-check { margin-top: 8px; padding-top: 7px; border-top: 1px solid #edf1f3; }
-.source-check b { color: var(--navy); }
+.source-table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.source-table { margin-top: 0; }
+.source-table th:first-child, .source-table td:first-child { width: 7em; color: var(--navy); font-weight: 750; white-space: nowrap; }
+.source-table th:first-child { color: var(--navy); }
 .source-warning { margin: 9px 0 0; padding: 8px 11px; border-radius: 7px; background: #fff7ed; color: #775841; font-size: 11px; }
+.work-pack { margin-top: 28px; }
+.work-pack .handoff-flow { grid-template-columns: auto auto minmax(0,1fr); margin-top: 0; }
+.work-pack .file-showcase { margin-top: 14px; }
+.work-pack .price-variables { margin-top: 14px; }
+.talk-group { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; margin: 22px 2px 8px; color: var(--navy); font-size: 15px; }
+.talk-group span { color: var(--muted); font-size: 12px; font-weight: 450; }
 .talk-script { margin-top: 11px; padding-top: 9px; border-top: 1px solid var(--line); }
 .talk-script summary { color: var(--teal); cursor: pointer; font-size: 11px; font-weight: 700; }
 .talk-script p { margin: 8px 0 0; padding: 10px 11px; border-radius: 8px; background: #f4f7f9; color: #3f5362; font-size: 11px; line-height: 1.8; }
@@ -362,8 +369,6 @@ code, .mono { padding: 1px 5px; border-radius: 5px; background: #edf2f5; color: 
   .test-howto { grid-template-columns: 1fr; }
   .handoff-flow { grid-template-columns: auto auto 1fr; }
   .handoff-flow > p { grid-column: 1 / -1; }
-  .source-grid { grid-template-columns: 1fr; }
-  .source-card, .source-card:nth-child(4), .source-card:nth-child(5) { grid-column: auto; }
   .quiz-result { grid-template-columns: 1fr; gap: 8px; }
   .course-layout { grid-template-columns: 1fr; }
   .outline { position: static; max-height: 240px; }
