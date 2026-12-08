@@ -21,13 +21,15 @@
     <p class="lead">先问清模型从哪里来、能力和限制是什么，再测试接口；确认后再给客户介绍和报价。</p>
 
     <section class="sourcing-guide" aria-labelledby="source-title">
-      <div class="section-heading"><div><p class="eyebrow">先问清资源来源</p><h2 id="source-title">官 Key、官转、自部署，分别是什么意思？</h2></div><p>这些叫法不完全标准，重点核实实际链路和证据。</p></div>
+      <div class="section-heading"><div><p class="eyebrow">先问清资源来源</p><h2 id="source-title">官 Key、官转、自部署、号池、云厂商，分别是什么意思？</h2></div><p>这些叫法不完全标准，重点核实实际链路和证据。</p></div>
       <div class="source-grid">
         <article class="source-card"><span class="source-tag">官方直连</span><h3>官 Key</h3><p>通常指模型厂商直接签发的 API Key，调用厂商官方 API。问清 Key 由谁持有、请求发往哪个官方端点、账号主体和结算方是谁。</p><p class="source-check"><b>要证据：</b>官方控制台 / 账单信息、端点、模型 ID；敏感信息可打码。</p></article>
         <article class="source-card"><span class="source-tag">第三方转发</span><h3>官转</h3><p>行业口语，通常指第三方提供地址和 Key，再把请求转到模型服务。这个名字本身不能证明官方授权，也不能说明中间经过几层。</p><p class="source-check"><b>要证据：</b>上游链路、授权或采购关系说明、实际端点、是否改写请求 / 响应。</p></article>
         <article class="source-card"><span class="source-tag">自有部署</span><h3>自部署</h3><p>供应商自己部署模型服务后提供 API。可能使用开放权重模型，也可能只是自建了转发网关；要问清部署的是模型，还是仅仅部署了网关。</p><p class="source-check"><b>要证据：</b>模型与版本、权重来源 / 授权、硬件或部署方式、量化情况、并发与限额。</p></article>
+        <article class="source-card"><span class="source-tag">多账号拼额度</span><h3>号池</h3><p>行业口语，通常指把多个账号的额度拼在一起对外提供。账号主体可能各不相同，封掉一个就会影响还能用的额度。它不是一份单一的官方合同。</p><p class="source-check"><b>要证据：</b>账号从哪来、是否共享限额、被封后如何切换、结算主体、有没有可核验的采购或授权说明。</p></article>
+        <article class="source-card"><span class="source-tag">云平台渠道</span><h3>云厂商</h3><p>指在阿里云、火山引擎、腾讯云、百度智能云、Azure 等云平台上开通的模型服务。Key 和账单在云账号里，端点是云平台的，不等于模型厂商自己签发的官 Key。</p><p class="source-check"><b>要证据：</b>哪家云、哪个产品、模型 ID、端点、协议是云原生还是兼容接口、结算主体。</p></article>
       </div>
-      <p class="source-warning">不要只凭“官方”“原厂”“自部署”等宣传词下结论。把“模型来源、请求链路、协议、能力、计费、责任方”逐项写进询价记录。</p>
+      <p class="source-warning">不要只凭“官方”“原厂”“云厂商”“号池”“自部署”这些说法下结论。把“模型来源、请求链路、协议、能力、计费、责任方”逐项写进询价记录。</p>
     </section>
 
     <section class="communication" aria-labelledby="communication-title">
@@ -35,8 +37,8 @@
       <div class="communication-grid">
         <article class="communication-card upstream">
           <p class="comm-label">向上游供应商询价</p><h3>重点问来源、能力、额度和价格</h3>
-          <ul><li>您提供的是官方 Key 直连、第三方转发，还是自部署模型？请求实际经过哪些服务？</li><li>厂商、模型 ID、版本和 API 端点分别是什么？是原生协议还是兼容 / 转换？</li><li>流式、工具调用、JSON、图片 / 音频 / 视频等具体支持哪些？请标明完整、部分或不支持。</li><li>TPM、RPM、并发、上下文和输出上限是多少？价格的币种、单位、缓存和重试费用怎么算？</li><li>请提供文档、测试 Key / 额度和书面规格；暂时不能提供的项请注明。</li></ul>
-          <details class="talk-script"><summary>展开可复制的上游询价话术</summary><p>您好，我们在评估贵方模型资源，麻烦按项确认并提供可核验资料：①资源类型（官方 Key 直连 / 第三方转发 / 自部署模型或网关）及请求链路；②厂商、模型 ID、版本、API 端点与协议；③流式、工具调用、结构化输出、图片 / 音频 / 视频等能力，请分别标注完整支持、部分支持或不支持；④TPM、RPM、并发、上下文和最大输出限制；⑤输入 / 输出价格、币种、单位、缓存 / 重试 / 多模态附加费；⑥测试 Key、额度、文档、故障处理方式及结算主体。请不要只回复“全协议”或“不限并发”，未确认的项目也请直接注明。</p></details>
+          <ul><li>您提供的是官 Key、云厂商、官转、号池，还是自部署？请求实际经过哪些服务？</li><li>厂商、模型 ID、版本和 API 端点分别是什么？是原生协议还是兼容 / 转换？</li><li>流式、工具调用、JSON、图片 / 音频 / 视频等具体支持哪些？请标明完整、部分或不支持。</li><li>TPM、RPM、并发、上下文和输出上限是多少？价格的币种、单位、缓存和重试费用怎么算？</li><li>请提供文档、测试 Key / 额度和书面规格；暂时不能提供的项请注明。</li></ul>
+          <details class="talk-script"><summary>展开可复制的上游询价话术</summary><p>您好，我们在评估贵方模型资源，麻烦按项确认并提供可核验资料：①资源类型（官 Key / 云厂商 / 官转 / 号池 / 自部署模型或网关）及请求链路；号池请说明账号来源和是否共享限额，云厂商请写明云平台、产品和端点；②厂商、模型 ID、版本、API 端点与协议；③流式、工具调用、结构化输出、图片 / 音频 / 视频等能力，请分别标注完整支持、部分支持或不支持；④TPM、RPM、并发、上下文和最大输出限制；⑤输入 / 输出价格、币种、单位、缓存 / 重试 / 多模态附加费；⑥测试 Key、额度、文档、故障处理方式及结算主体。请不要只回复“全协议”或“不限并发”，未确认的项目也请直接注明。</p></details>
         </article>
         <article class="communication-card downstream">
           <p class="comm-label">向下游客户介绍</p><h3>先问场景，再给有边界的推荐</h3>

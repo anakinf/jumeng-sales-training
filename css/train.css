@@ -252,7 +252,9 @@ code, .mono { padding: 1px 5px; border-radius: 5px; background: #edf2f5; color: 
 .quiz-result > a { color: var(--teal); font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .sourcing-guide { margin-top: 30px; }
 .sourcing-guide .section-heading { margin-bottom: 12px; }
-.source-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 11px; }
+.source-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 11px; }
+.source-card { grid-column: span 2; }
+.source-card:nth-child(4), .source-card:nth-child(5) { grid-column: span 3; }
 .source-card { padding: 16px 17px; border: 1px solid var(--line); border-radius: 12px; background: white; }
 .source-tag { display: inline-block; margin-bottom: 7px; padding: 3px 7px; border-radius: 5px; background: var(--blue-soft); color: var(--teal); font-size: 10px; font-weight: 750; }
 .source-card h3 { margin: 0 0 6px; font-size: 16px; }
@@ -361,6 +363,7 @@ code, .mono { padding: 1px 5px; border-radius: 5px; background: #edf2f5; color: 
   .handoff-flow { grid-template-columns: auto auto 1fr; }
   .handoff-flow > p { grid-column: 1 / -1; }
   .source-grid { grid-template-columns: 1fr; }
+  .source-card, .source-card:nth-child(4), .source-card:nth-child(5) { grid-column: auto; }
   .quiz-result { grid-template-columns: 1fr; gap: 8px; }
   .course-layout { grid-template-columns: 1fr; }
   .outline { position: static; max-height: 240px; }
