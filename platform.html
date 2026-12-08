@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>平台对接 · 聚梦 API 商务培训</title>
+  <link rel="stylesheet" href="css/train.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">聚梦 API 商务培训<small>给客户的对接步骤</small></a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="video.html">1 视频</a>
+      <a href="course.html">2 课件</a>
+      <a href="sheets.html">3 询价测试</a>
+      <a href="platform.html" aria-current="page">平台对接</a>
+          <a href="exam.html">结业自测</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <p class="kicker">平台使用</p>
+    <h1>注册、建密钥、按任务选接口。</h1>
+    <p class="lead">国内站是 jumengai.com，手机号加短信登录。文档在 doc.jumengai.com。控制台管账号和密钥，文档站管调用说明，两个地址不要混。</p>
+
+    <section class="card">
+      <h2>1. 注册并登录</h2>
+      <ol>
+        <li>打开 <a href="https://www.jumengai.com">https://www.jumengai.com</a>，用手机号注册并登录。</li>
+        <li>充值前完成实名。侧边栏「实名认证」，或直接打开 <a href="https://www.jumengai.com/profile/verify">实名认证页</a>。</li>
+        <li>个人实名填姓名和身份证号，系统自动核验。企业实名填企业名称、统一社会信用代码和营业执照，提交后等审核。</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>2. 创建密钥</h2>
+      <ol>
+        <li>登录后进入「令牌 / API Key」。</li>
+        <li>新建令牌，按需限制额度、可用模型和过期时间。</li>
+        <li>密钥以 <code>sk-</code> 开头，只在创建时完整显示一次。当时没保存，就删除后重建，旧密钥无法再查看全文。</li>
+      </ol>
+      <p>调用时放在请求头：<code>Authorization: Bearer sk-你的密钥</code></p>
+      <p>说明页：<a href="https://doc.jumengai.com/api/api-key">获取 API Key</a></p>
+    </section>
+
+    <section class="card">
+      <h2>3. 选择模型的方法</h2>
+      <ol>
+        <li>先定任务：对话、抽信息、写代码、生图、生视频还是语音。</li>
+        <li>在控制台看价格：<a href="https://www.jumengai.com/create/prices">价格页</a>。对外承诺的模型，以账号实际开通的为准。</li>
+        <li>用密钥请求 <code>GET https://www.jumengai.com/v1/models</code>，返回里的 <code>id</code> 才是请求参数 <code>model</code> 要填的值。</li>
+        <li>按客户程序已经在用的协议选接口，不要默认全都走 Chat。Chat、Responses、Messages、Gemini 要分别确认。</li>
+        <li>同一批样例比较通过率和每个合格任务的费用，再决定推荐哪一个。单价低但反复重试的，总成本可能更高。</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>4. 对接时只改两处</h2>
+      <p>OpenAI 官方 SDK 把 Base URL 设为 <code>https://www.jumengai.com/v1</code>，API Key 换成聚梦的令牌。如果是把本平台当作另一套 New API 的上游，渠道地址填 <code>https://www.jumengai.com</code>，末尾不要再加 <code>/v1</code>。</p>
+      <div class="links">
+        <a href="https://doc.jumengai.com/guide/getting-started"><strong>快速入门</strong><span>模型怎么查、额度、RPM / TPM</span></a>
+        <a href="https://doc.jumengai.com/api/quickstart"><strong>快速开始</strong><span>cURL、Python、Node 示例</span></a>
+        <a href="https://doc.jumengai.com/api/base-url"><strong>请求地址</strong><span>各接口的完整 URL</span></a>
+        <a href="https://doc.jumengai.com/api/auth"><strong>鉴权方式</strong><span>Bearer Token</span></a>
+        <a href="https://doc.jumengai.com/guide/ai-tools"><strong>在 AI 工具里接入</strong><span>Cursor 等客户端的填法</span></a>
+        <a href="https://doc.jumengai.com/api/chat-completions"><strong>文本 · Chat</strong><span>POST /v1/chat/completions</span></a>
+        <a href="https://doc.jumengai.com/api/responses"><strong>文本 · Responses</strong><span>POST /v1/responses</span></a>
+        <a href="https://doc.jumengai.com/api/claude-messages"><strong>文本 · Messages</strong><span>POST /v1/messages</span></a>
+        <a href="https://doc.jumengai.com/api/gemini-generate-content"><strong>Gemini</strong><span>generateContent</span></a>
+        <a href="https://doc.jumengai.com/api/images"><strong>生图</strong><span>POST /v1/images/generations</span></a>
+        <a href="https://doc.jumengai.com/api/video"><strong>生视频</strong><span>提交任务与查询</span></a>
+        <a href="https://doc.jumengai.com/api/audio-speech"><strong>语音合成</strong><span>POST /v1/audio/speech</span></a>
+        <a href="https://doc.jumengai.com/api/errors"><strong>错误码</strong><span>400 到 503 的对照</span></a>
+        <a href="https://doc.jumengai.com/platform/faq"><strong>文档站常见问题</strong><span>实名、Key、Base URL</span></a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5. 客户常碰到的问题</h2>
+      <table>
+        <thead><tr><th>现象</th><th>怎么处理</th></tr></thead>
+        <tbody>
+          <tr><td>401，<code>invalid_api_key</code></td><td>检查是否带了 <code>Authorization: Bearer sk-...</code>，密钥有没有多空格、有没有过期或被删。</td></tr>
+          <tr><td>402，<code>insufficient_quota</code></td><td>额度用完。先实名再充值，或换一个还有额度的令牌。</td></tr>
+          <tr><td>403，<code>permission_denied</code></td><td>这个令牌没有开放该模型或该接口。到令牌设置里放开，或换令牌。</td></tr>
+          <tr><td>404，<code>model_not_found</code></td><td>模型名写错，或该令牌看不到这个模型。用 <code>GET /v1/models</code> 核对 id，不要用手写的简称。</td></tr>
+          <tr><td>400，参数错误</td><td>看 JSON 和必填字段。Chat、Responses、Messages、Gemini 的请求体不一样，不能互相粘贴。</td></tr>
+          <tr><td>429，限流</td><td>超过 RPM 或 TPM。客户端先限速，收到 429 后再隔一段时间重试。不要对客户承诺不限并发。</td></tr>
+          <tr><td>500 / 502 / 503</td><td>先重试。持续失败把时间和请求 id 交给平台管理员，不要反复换模型名掩盖。</td></tr>
+          <tr><td>SDK 能登录但路径 404</td><td>客户端 Base URL 用 <code>https://www.jumengai.com/v1</code>。作为 New API 上游时则不要带 <code>/v1</code>。</td></tr>
+          <tr><td>流式输出卡住、半天没字</td><td>客户端要按 SSE 读取。前面如果有反向代理，关掉这条路径的响应缓冲。</td></tr>
+          <tr><td>密钥丢了</td><td>创建时只显示一次。删除旧令牌，新建一个，并更新客户程序里的配置。</td></tr>
+          <tr><td>充值按钮不可用</td><td>国内站充值前要完成实名。打开实名认证页提交。</td></tr>
+          <tr><td>说支持 OpenAI，但工具调用或 Responses 失败</td><td>先确认走的是哪一个接口。Chat 可用不等于 Responses、工具调用、JSON Schema 都可用。以实测为准，文档链接发对应那一页。</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <footer>步骤和错误码来自国内文档站。国际站 jumai.ai 的账号方式不同，不要把这一页直接发给国际站客户。</footer>
+  </main>
+</body>
+</html>

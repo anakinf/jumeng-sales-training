@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>结业自测 · 聚梦 API 商务培训</title>
+  <link rel="stylesheet" href="css/train.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html"><span class="brand-mark">J</span><span>聚梦 API 商务培训<small>结业自测 · 5 题</small></span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">学习首页</a><a href="video.html">视频课程</a><a href="course.html">培训课件</a>
+      <a href="sheets.html">询价与测试</a><a href="platform.html">平台对接</a><a href="exam.html" aria-current="page">结业自测</a>
+    </nav>
+  </header>
+  <main class="wrap exam-page">
+    <p class="kicker"><span class="status-dot"></span> 培训考核</p>
+    <h1>商务基础自测</h1>
+    <p class="lead">共 5 题，每题 20 分。答完提交后查看得分、正确答案和解析；80 分及以上合格。</p>
+    <div class="exam-progress"><span>单选题</span><span>满分 100 分</span><span>合格线 80 分</span></div>
+
+    <form id="quiz" novalidate>
+      <fieldset class="quiz-question" data-answer="b">
+        <legend><span class="question-number">01</span><span>OpenAI Chat Completions 和 Responses API 是什么关系？</span><b>20 分</b></legend>
+        <label><input type="radio" name="q1" value="a"><span>同一个接口，只是名称不同</span></label>
+        <label><input type="radio" name="q1" value="b"><span>两个不同接口，端点和请求结构需要分别确认</span></label>
+        <label><input type="radio" name="q1" value="c"><span>Responses 只用于图片生成</span></label>
+        <div class="answer-note" aria-live="polite"></div>
+      </fieldset>
+
+      <fieldset class="quiz-question" data-answer="c">
+        <legend><span class="question-number">02</span><span>供应商说“支持 OpenAI 协议”，商务下一步应该怎么做？</span><b>20 分</b></legend>
+        <label><input type="radio" name="q2" value="a"><span>直接按完整兼容对外宣传</span></label>
+        <label><input type="radio" name="q2" value="b"><span>只要 Chat 能调用成功，就视为所有能力都支持</span></label>
+        <label><input type="radio" name="q2" value="c"><span>逐个确认接口、参数和能力，并用测试 Key 实测</span></label>
+        <div class="answer-note" aria-live="polite"></div>
+      </fieldset>
+
+      <fieldset class="quiz-question" data-answer="a">
+        <legend><span class="question-number">03</span><span>RPM 和 TPM 分别表示什么？</span><b>20 分</b></legend>
+        <label><input type="radio" name="q3" value="a"><span>每分钟请求数；每分钟 Token 数</span></label>
+        <label><input type="radio" name="q3" value="b"><span>每次请求 Token 数；每月请求数</span></label>
+        <label><input type="radio" name="q3" value="c"><span>响应速度；同时在线用户数</span></label>
+        <div class="answer-note" aria-live="polite"></div>
+      </fieldset>
+
+      <fieldset class="quiz-question" data-answer="b">
+        <legend><span class="question-number">04</span><span>一个模型支持图片输入，能否据此向客户承诺它可以生成图片？</span><b>20 分</b></legend>
+        <label><input type="radio" name="q4" value="a"><span>可以，输入和输出是同一种能力</span></label>
+        <label><input type="radio" name="q4" value="b"><span>不可以，图片理解和图片生成要分开核实</span></label>
+        <label><input type="radio" name="q4" value="c"><span>可以，只要接口使用 OpenAI 兼容协议</span></label>
+        <div class="answer-note" aria-live="polite"></div>
+      </fieldset>
+
+      <fieldset class="quiz-question" data-answer="c">
+        <legend><span class="question-number">05</span><span>上游没有提供并发限制的书面说明和实测数据，可以向客户承诺“不限并发”吗？</span><b>20 分</b></legend>
+        <label><input type="radio" name="q5" value="a"><span>可以，没写限制就等于没有限制</span></label>
+        <label><input type="radio" name="q5" value="b"><span>可以，先承诺再观察客户实际使用</span></label>
+        <label><input type="radio" name="q5" value="c"><span>不可以，先向上游核实并测试，未确认前不作承诺</span></label>
+        <div class="answer-note" aria-live="polite"></div>
+      </fieldset>
+
+      <div class="quiz-actions">
+        <button class="button primary" id="submit-quiz" type="submit">提交并查看成绩</button>
+        <button class="button secondary" id="reset-quiz" type="reset">重新作答</button>
+      </div>
+    </form>
+    <section class="quiz-result" id="quiz-result" aria-live="polite" hidden></section>
+    <footer>自测仅检查商务基础概念；上游询价和模型能力核验仍需按流程实操并留存记录。</footer>
+  </main>
+  <script>
+    const form = document.querySelector('#quiz');
+    const result = document.querySelector('#quiz-result');
+    const explanations = {
+      q1: 'Chat Completions 与 Responses 是不同接口。需要分别核实端点、请求结构和功能支持。',
+      q2: '“兼容协议”不等于完整支持。要确认具体接口、参数与能力，并用测试 Key 验证。',
+      q3: 'RPM 是每分钟请求数；TPM 是每分钟 Token 数。还要问清额度按账户、模型还是 Key 计算。',
+      q4: '输入能力与输出能力不同。能理解图片不代表能生成图片，需分别核实。',
+      q5: '没有书面参数和实测数据时，不得承诺不限并发。'
+    };
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const questions = [...form.querySelectorAll('.quiz-question')];
+      let score = 0;
+      questions.forEach((question, index) => {
+        const name = `q${index + 1}`;
+        const answer = question.dataset.answer;
+        const selected = form.querySelector(`input[name="${name}"]:checked`);
+        const note = question.querySelector('.answer-note');
+        const correctText = question.querySelector(`input[value="${answer}"]`).nextElementSibling.textContent;
+        if (selected?.value === answer) score += 20;
+        question.classList.toggle('is-correct', selected?.value === answer);
+        question.classList.toggle('is-wrong', selected?.value !== answer);
+        note.innerHTML = `<strong>${selected?.value === answer ? '回答正确' : '正确答案：' + correctText}</strong><span>${explanations[name]}</span>`;
+        note.hidden = false;
+      });
+      const passed = score >= 80;
+      result.hidden = false;
+      result.className = `quiz-result ${passed ? 'passed' : 'needs-review'}`;
+      result.innerHTML = `<div><span class="result-label">本次得分</span><strong class="result-score">${score}<small> / 100</small></strong><span class="result-status">${passed ? '合格 · 可以进入下一步' : '未合格 · 建议复习后重测'}</span></div><p>${passed ? '继续按业务流程完成询价和能力核验，相关承诺仍以书面资料与实测为准。' : '重点复习 API 协议、输入输出能力区别，以及 TPM、RPM 和并发限制。'}</p><a href="course.html">${passed ? '复习培训课件' : '返回培训课件复习'} →</a>`;
+      form.querySelectorAll('input').forEach(input => input.disabled = true);
+      document.querySelector('#submit-quiz').disabled = true;
+      result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    form.addEventListener('reset', () => {
+      setTimeout(() => {
+        form.querySelectorAll('input').forEach(input => input.disabled = false);
+        form.querySelectorAll('.quiz-question').forEach(question => question.classList.remove('is-correct','is-wrong'));
+        form.querySelectorAll('.answer-note').forEach(note => { note.hidden = true; note.textContent = ''; });
+        document.querySelector('#submit-quiz').disabled = false;
+        result.hidden = true;
+        result.innerHTML = '';
+      }, 0);
+    });
+  </script>
+</body>
+</html>

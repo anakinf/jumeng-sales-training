@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1 视频 · 聚梦 API 商务培训</title>
+  <link rel="stylesheet" href="css/train.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">聚梦 API 商务培训<small>第 1 段 · 什么是大模型</small></a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="video.html" aria-current="page">1 视频</a>
+      <a href="course.html">2 课件</a>
+      <a href="sheets.html">3 询价测试</a>
+      <a href="platform.html">平台对接</a>
+          <a href="exam.html">结业自测</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <p class="kicker">1 / 3</p>
+    <h1>八个视频，按这个顺序看。</h1>
+    <p class="lead">播放器用的是本目录里的 mp4，请直接用浏览器打开本页，不要把页面单独拷走。下面的要点按视频标题，对照同目录课件整理，方便看完复述，不是逐句字幕。</p>
+    <div class="steps">
+      <span><b>1</b> 当前：视频</span>
+      <a href="course.html"><b>2</b> 下一课：课件</a>
+    </div>
+
+    <article class="lesson" id="v1">
+      <header><h2>1. 什么是大模型</h2><span class="tag">概念</span></header>
+      <p>大模型是根据输入生成结果的能力。客户的程序把问题发过来，模型处理后把结果返回去。商务对外讲的时候，把「模型」和「接口」分开：模型负责生成，接口负责让程序调得到。</p>
+      <video controls preload="metadata" src="1.什么是大模型/1、什么是大模型.mp4"></video>
+    </article>
+
+    <article class="lesson" id="v2">
+      <header><h2>2. 大模型有哪些协议</h2><span class="tag">协议</span></header>
+      <p>主流是三家厂商、四种协议：OpenAI 的 Chat Completions（<code>POST /v1/chat/completions</code>）和 Responses（<code>POST /v1/responses</code>），Anthropic 的 Messages（<code>POST /v1/messages</code>），Google 的 Gemini（<code>generateContent</code>）。国产模型大多走 OpenAI Chat 兼容，有的也兼容 Responses 和 Messages，没有 Gemini 原生协议。支持某一个协议，不等于参数和能力都跟官方一致，采购前要逐项测。</p>
+      <video controls preload="metadata" src="1.什么是大模型/2、大模型有哪些协议.mp4"></video>
+    </article>
+
+    <article class="lesson" id="v3">
+      <header><h2>3. 什么是 Token</h2><span class="tag">计费底座</span></header>
+      <p>Token 是计费和限流的计量单位。输入和输出分开计价，输出通常更贵。单次成本按「（输入 token × 输入单价 + 输出 token × 输出单价）÷ 1,000,000」估算。报价先看清单位是每千还是每百万，不要混着比。推理模型的思考 token 也按输出价计。</p>
+      <video class="portrait" controls preload="metadata" src="1.什么是大模型/3、什么是token.mp4"></video>
+    </article>
+
+    <article class="lesson" id="v4">
+      <header><h2>4. 缓存与缓存命中</h2><span class="tag">计费</span></header>
+      <p>系统提示词、长文档前缀这类重复内容可以命中缓存。缓存输入大约是标准输入价的十分之一。只报标准输入价，会把高频重复场景的成本估高。问上游时要单独问缓存价格，写进询价表。</p>
+      <video controls preload="metadata" src="1.什么是大模型/4、大模型缓存与缓存命中.mp4"></video>
+    </article>
+
+    <article class="lesson" id="v5">
+      <header><h2>5. 大模型计费</h2><span class="tag">计费</span></header>
+      <p class="meta">文件名也标成「4、」，这里按学习顺序放在缓存之后。</p>
+      <p>四类账不能混用。文本按输入/输出 token。生图按张、按 token 或按分辨率档，同一模型高清可以比低清贵很多。生视频要同时问时长、分辨率、是否含音频、有没有参考素材、重试算不算。生音频有的按字符，有的按分钟、按次、按秒。对外报价写清三件事：单位、档位、币种。</p>
+      <video controls preload="metadata" src="1.什么是大模型/4、大模型计费.mp4"></video>
+    </article>
+
+    <article class="lesson" id="v6">
+      <header><h2>6. 什么是 AI 中转站</h2><span class="tag">我们的位置</span></header>
+      <p>客户接一个入口，就能调用多家模型。中转站负责把不同协议适配好，并统一管理模型、Key、用量、价格和限流。产业链是：上游提供模型资源，中转站做整合和服务，下游的应用来使用。对外不要说成「只是把 API 转卖出去」。</p>
+      <video controls preload="metadata" src="1.什么是大模型/5、什么AI中转站.mp4"></video>
+    </article>
+
+    <article class="lesson" id="v7">
+      <header><h2>7. 官 Key、官转、号池</h2><span class="tag">来源</span></header>
+      <p>这三类来源不能讲成同一件事。官 Key 是厂商官方签发的密钥，走官方接口。官转是官方资源经过转发或协议适配，要问清是原生接口还是兼容接口。号池是多个账号拼出来的额度，稳定性和来源都要书面核实。供应商只说「全系列、全协议、不限并发、价格便宜」时，追问模型 ID、版本、是不是官方原版、具体协议清单、TPM / RPM / 并发，以及能不能给测试 Key。说不清来源、价格又远低于正常采购成本的，不要放行。</p>
+      <video controls preload="metadata" src="1.什么是大模型/6、官Key官转、号池，到底有什么区别%3F.mp4"></video>
+    </article>
+
+    <article class="lesson" id="v8">
+      <header><h2>8. 模型分类</h2><span class="tag">四类模型</span></header>
+      <p>按输入和输出分成四类：文本、生图、生视频、生音频。能看图片不等于能画图片，能听语音不等于能生成语音，能理解视频不等于能生成视频。介绍能力时必须分开说输入和输出，并按实测填写，不能按模型名称猜测。</p>
+      <video controls preload="metadata" src="1.什么是大模型/7、模型分类.mp4"></video>
+    </article>
+
+    <p class="note">看完进入课件，把采购时要问的原话和销售红线过一遍。<a href="course.html">打开第 2 课</a></p>
+  </main>
+  <script>
+    const videos = document.querySelectorAll("video");
+    videos.forEach((video) => {
+      video.addEventListener("play", () => {
+        videos.forEach((other) => {
+          if (other !== video && !other.paused) other.pause();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
